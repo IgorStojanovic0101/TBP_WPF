@@ -2,7 +2,7 @@
 using System;
 using System.Windows.Media;
 
-namespace Assignment.Tests.Helpers
+namespace Assignment.Helpers
 {
     public static class PriorityColorMapper
     {

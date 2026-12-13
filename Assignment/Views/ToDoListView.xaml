@@ -3,9 +3,15 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:helpers="clr-namespace:Assignment.Helpers"
              mc:Ignorable="d"
              d:DesignHeight="450"
              d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <helpers:PriorityToColorConverter
+            x:Key="PriorityToColorConverter"/>
+    </UserControl.Resources>
 
     <ContentControl Margin="5">
         <Grid>
@@ -26,29 +32,12 @@
                         <Border Padding="10"
                                 Margin="3"
                                 CornerRadius="3"
+                                Background="{Binding Priority,
+                                    Converter={StaticResource PriorityToColorConverter}}"
                                 AutomationProperties.AutomationId="ToDoItemCard">
 
-                            <Border.Style>
-                                <Style TargetType="Border">
-                                    <Setter Property="Background" Value="White"/>
-
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Priority}" Value="1">
-                                            <Setter Property="Background" Value="Red"/>
-                                        </DataTrigger>
-
-                                        <DataTrigger Binding="{Binding Priority}" Value="2">
-                                            <Setter Property="Background" Value="Yellow"/>
-                                        </DataTrigger>
-
-                                        <DataTrigger Binding="{Binding Priority}" Value="3">
-                                            <Setter Property="Background" Value="Green"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Border.Style>
-
                             <StackPanel Orientation="Horizontal">
+
                                 <TextBlock Text="{Binding Name}"
                                            FontWeight="Bold"
                                            Margin="0,0,10,0"
@@ -57,6 +46,7 @@
                                 <TextBlock Text="{Binding Priority,
                                                    StringFormat=Priority: {0}}"
                                            AutomationProperties.AutomationId="ToDoItemPriority"/>
+
                             </StackPanel>
 
                         </Border>
@@ -73,6 +63,7 @@
 
                 <ContentControl x:Name="ToDoSubmitViewModel"
                                 AutomationProperties.AutomationId="ToDoSubmitForm"/>
+
             </Border>
 
         </Grid>

@@ -79,6 +79,8 @@
     </Compile>
     <Compile Include="Bootstrapper.cs" />
     <Compile Include="Commands\RellayCommand.cs" />
+    <Compile Include="Helpers\PriorityColorMapper.cs" />
+    <Compile Include="Helpers\PriorityToColorConverter.cs" />
     <Compile Include="model\ToDoItem.cs" />
     <Compile Include="Utilities\ThreadWorker.cs" />
     <Compile Include="ViewModels\LoadersViewModel.cs" />

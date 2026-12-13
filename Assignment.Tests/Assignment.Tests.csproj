@@ -52,7 +52,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Helpers\PriorityColorMapper.cs" />
     <Compile Include="Loaders\ThreadWorkerTests.cs" />
     <Compile Include="Loaders\LoadersViewModelTests.cs" />
     <Compile Include="ToDoList\PriorityColorMapperTests.cs" />
