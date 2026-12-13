@@ -23,17 +23,20 @@
                 Grid.Row="0"
                 Content="Loaders"
                 Margin="5"
-                Command="{Binding LoadersCommand}"/>
+                Command="{Binding LoadersCommand}"
+                AutomationProperties.AutomationId="LoadersButton"/>
 
         <Button Grid.Column="1"
                 Grid.Row="0"
                 Content="To-Do List"
                 Margin="5"
-                Command="{Binding ToDoListCommand}"/>
+                Command="{Binding ToDoListCommand}"
+                AutomationProperties.AutomationId="ToDoListButton"/>
 
         <ContentControl Grid.Row="1"
                         Grid.Column="0"
                         Grid.ColumnSpan="2"
-                        x:Name="ActiveItem"/>
+                        x:Name="ActiveItem"
+                        AutomationProperties.AutomationId="ActiveView"/>
     </Grid>
 </UserControl>

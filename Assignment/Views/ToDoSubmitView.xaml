@@ -13,17 +13,20 @@
             <TextBox Text="{Binding ItemName,
                                     Mode=TwoWay,
                                     UpdateSourceTrigger=PropertyChanged}"
-                     Margin="5"/>
+                     Margin="5"
+                     AutomationProperties.AutomationId="ToDoNameInput"/>
 
             <Label Content="Priority"/>
 
             <ComboBox ItemsSource="{Binding Priorities}"
                       SelectedItem="{Binding SelectedPriority, Mode=TwoWay}"
-                      Margin="5"/>
+                      Margin="5"
+                      AutomationProperties.AutomationId="ToDoPrioritySelector"/>
 
             <Button Content="Submit"
                     Margin="10"
-                    Command="{Binding SubmitCommand}"/>
+                    Command="{Binding SubmitCommand}"
+                    AutomationProperties.AutomationId="ToDoSubmitButton"/>
 
         </StackPanel>
     </Grid>

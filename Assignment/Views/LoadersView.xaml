@@ -19,28 +19,31 @@
                 Margin="0,0,0,12"
                 BorderBrush="Gray"
                 BorderThickness="1"
-                CornerRadius="5">
+                CornerRadius="5"
+                AutomationProperties.AutomationId="TotalProgressCard">
 
             <StackPanel>
                 <TextBlock Text="Total Progress"
                            FontSize="18"
-                           FontWeight="Bold"
-                           Margin="0,0,0,8"/>
+                           FontWeight="Bold"/>
 
                 <ProgressBar Minimum="0"
                              Maximum="100"
                              Height="20"
-                             Value="{Binding TotalProgress, Mode=OneWay}"/>
+                             Value="{Binding TotalProgress, Mode=OneWay}"
+                             AutomationProperties.AutomationId="TotalProgressBar"/>
 
                 <TextBlock Text="{Binding TotalProgress, Mode=OneWay, StringFormat={}{0}%}"
                            HorizontalAlignment="Right"
-                           Margin="0,4,0,0"/>
+                           Margin="0,4,0,0"
+                           AutomationProperties.AutomationId="TotalProgressText"/>
             </StackPanel>
         </Border>
 
         <!-- ALL THREE WORKERS -->
         <ItemsControl Grid.Row="1"
-                      ItemsSource="{Binding Workers, Mode=OneWay}">
+                      ItemsSource="{Binding Workers, Mode=OneWay}"
+                      AutomationProperties.AutomationId="WorkersList">
 
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
@@ -54,7 +57,8 @@
                             Margin="0,0,0,8"
                             BorderBrush="LightGray"
                             BorderThickness="1"
-                            CornerRadius="5">
+                            CornerRadius="5"
+                            AutomationProperties.AutomationId="WorkerCard">
 
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -66,13 +70,15 @@
 
                                 <TextBlock Text="{Binding Duration, StringFormat=Worker duration: \{0\} seconds}"
                                            FontSize="15"
-                                           FontWeight="Bold"/>
+                                           FontWeight="Bold"
+                                           AutomationProperties.AutomationId="WorkerDuration"/>
 
                                 <ProgressBar Minimum="0"
                                              Maximum="100"
                                              Height="18"
                                              Margin="0,6,0,4"
-                                             Value="{Binding Progress, Mode=OneWay}"/>
+                                             Value="{Binding Progress, Mode=OneWay}"
+                                             AutomationProperties.AutomationId="WorkerProgressBar"/>
 
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -82,11 +88,13 @@
 
                                     <TextBlock Grid.Column="0"
                                                Text="{Binding Elapsed, StringFormat=Elapsed: \{0\} seconds}"
-                                               Foreground="Gray"/>
+                                               Foreground="Gray"
+                                               AutomationProperties.AutomationId="WorkerElapsed"/>
 
                                     <TextBlock Grid.Column="1"
                                                Text="{Binding Progress, StringFormat=\{0\}%}"
-                                               HorizontalAlignment="Right"/>
+                                               HorizontalAlignment="Right"
+                                               AutomationProperties.AutomationId="WorkerProgressText"/>
                                 </Grid>
 
                             </StackPanel>
@@ -99,7 +107,8 @@
                                     VerticalAlignment="Center"
                                     Command="{Binding DataContext.CancelWorkerCommand,
                                         RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
-                                    CommandParameter="{Binding}"/>
+                                    CommandParameter="{Binding}"
+                                    AutomationProperties.AutomationId="CancelWorkerButton"/>
                         </Grid>
                     </Border>
                 </DataTemplate>
