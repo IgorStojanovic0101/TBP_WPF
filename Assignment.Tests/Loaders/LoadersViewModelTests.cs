@@ -1,72 +1,125 @@
+using Assignment.ViewModels;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
 
 namespace Assignment.Tests.Loaders
 {
-    // Ovi testovi proveravaju logiku LoadersViewModel-a.
-    //
-    // Ocekivano na LoadersViewModel:
-    //   - lista thread-ova (npr. IList<ThreadWorker> Threads) — uvek tacno 3
-    //   - double TotalProgress — prosek Progress-a SAMO aktivnih (ne-cancelovanih) thread-ova;
-    //                            vraca 0 ako su svi thread-ovi cancelovani
-
     [TestClass]
     public class LoadersViewModelTests
     {
-        [TestMethod]
-        public void Threads_OnInitialization_ContainsExactlyThree()
+        private LoadersViewModel CreateViewModel()
         {
-            // Arrange
-            // Kreiraj LoadersViewModel
-            // var vm = new LoadersViewModel();
-
-            // Assert
-            // Ocekujemo tacno 3 thread-a
-            // Assert.AreEqual(3, vm.Threads.Count);
-
-            Assert.Inconclusive("Ukloni ovu liniju i implementiraj test.");
+            return new LoadersViewModel(
+                1000,
+                new[] { 10, 10, 10 },
+                false);
         }
 
         [TestMethod]
-        public void TotalProgress_WhenOneThreadCancelled_ExcludesCancelledThread()
+        public void Workers_OnInitialization_ContainsExactlyThree()
         {
             // Arrange
-            // Kreiraj LoadersViewModel i postavi poznate vrednosti Elapsed-a na sva 3 thread-a
-            // tako da im je Progress redom 40%, 60%, 80%
-            // var vm = new LoadersViewModel();
-            // vm.Threads[0].Elapsed = ...; // da bude 40%
-            // vm.Threads[1].Elapsed = ...; // da bude 60%
-            // vm.Threads[2].Elapsed = ...; // da bude 80%
-
-            // Canceluj prvi thread
-            // vm.Threads[0].Cancel();
+            var vm = CreateViewModel();
 
             // Act
-            // double result = vm.TotalProgress;
+            int count = vm.Workers.Count;
 
             // Assert
-            // TotalProgress treba biti prosek preostala dva aktivna thread-a: (60 + 80) / 2 = 70
-            // Assert.AreEqual(70.0, result);
-
-            Assert.Inconclusive("Ukloni ovu liniju i implementiraj test.");
+            Assert.AreEqual(3, count);
         }
 
         [TestMethod]
-        public void TotalProgress_WhenAllThreadsCancelled_ReturnsZero()
+        public void Workers_OnInitialization_HaveDurationsBetween10And50()
         {
             // Arrange
-            // Kreiraj LoadersViewModel i canceluj sva 3 thread-a
-            // var vm = new LoadersViewModel();
-            // vm.Threads[0].Cancel();
-            // vm.Threads[1].Cancel();
-            // vm.Threads[2].Cancel();
+            var vm = new LoadersViewModel(
+                1000,
+                null,
+                false);
 
             // Act
-            // double result = vm.TotalProgress;
+            var durations = vm.Workers.Select(worker => worker.Duration);
 
             // Assert
-            // Assert.AreEqual(0.0, result);
+            Assert.AreEqual(3, durations.Count());
 
-            Assert.Inconclusive("Ukloni ovu liniju i implementiraj test.");
+            foreach (int duration in durations)
+            {
+                Assert.IsTrue(
+                    duration >= 10 && duration <= 50,
+                    $"Invalid duration: {duration}");
+            }
+        }
+
+        [TestMethod]
+        public void TotalProgress_WhenOneWorkerIsCancelled_ExcludesCancelledWorker()
+        {
+            // Arrange
+            var vm = CreateViewModel();
+
+            vm.Workers[0].Elapsed = 4; // 40%
+            vm.Workers[1].Elapsed = 6; // 60%
+            vm.Workers[2].Elapsed = 8; // 80%
+
+            // Cancel first worker
+            vm.Workers[0].Cancel();
+
+            // Act
+            int result = vm.TotalProgress;
+
+            // Assert
+            Assert.AreEqual(70, result);
+        }
+
+        [TestMethod]
+        public void TotalProgress_WhenAllWorkersAreCancelled_ReturnsZero()
+        {
+            // Arrange
+            var vm = CreateViewModel();
+
+            vm.Workers[0].Cancel();
+            vm.Workers[1].Cancel();
+            vm.Workers[2].Cancel();
+
+            // Act
+            int result = vm.TotalProgress;
+
+            // Assert
+            Assert.AreEqual(0, result);
+        }
+
+        [TestMethod]
+        public void TotalProgress_WhenNoWorkersAreCancelled_ReturnsAverage()
+        {
+            // Arrange
+            var vm = CreateViewModel();
+
+            vm.Workers[0].Elapsed = 4; // 40%
+            vm.Workers[1].Elapsed = 6; // 60%
+            vm.Workers[2].Elapsed = 8; // 80%
+
+            // Act
+            int result = vm.TotalProgress;
+
+            // Assert
+            Assert.AreEqual(60, result);
+        }
+
+        [TestMethod]
+        public void TotalProgress_WhenWorkerProgressChanges_UpdatesAutomatically()
+        {
+            // Arrange
+            var vm = CreateViewModel();
+
+            vm.Workers[0].Elapsed = 5;
+            vm.Workers[1].Elapsed = 5;
+            vm.Workers[2].Elapsed = 5;
+
+            // Act
+            vm.Workers[0].Elapsed = 10;
+
+            // Assert
+            Assert.AreEqual(66, vm.TotalProgress);
         }
     }
 }

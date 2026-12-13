@@ -7,7 +7,6 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
-using System.Diagnostics;
 
 namespace Assignment.ViewModels
 {
@@ -25,9 +24,10 @@ namespace Assignment.ViewModels
         public int TotalProgress
         {
             get => _totalProgress;
-            set
+            private set
             {
-                if (_totalProgress == value) return;
+                if (_totalProgress == value)
+                    return;
 
                 _totalProgress = value;
                 OnPropertyChanged(nameof(TotalProgress));
@@ -35,39 +35,59 @@ namespace Assignment.ViewModels
         }
 
         // Default constructor used by the application.
+        // Starts three workers with random durations.
         public LoadersViewModel()
-            : this(1000, null)
+            : this(1000, null, true)
         {
         }
 
-        // Configurable constructor for integration tests.
+        // Configurable constructor used by integration tests.
         public LoadersViewModel(
             int updateIntervalMilliseconds,
             int[] durations)
+            : this(updateIntervalMilliseconds, durations, true)
         {
+        }
+
+        // Constructor used by unit tests and integration tests.
+        // startWorkers = false prevents asynchronous execution.
+        public LoadersViewModel(
+            int updateIntervalMilliseconds,
+            int[] durations,
+            bool startWorkers)
+        {
+            if (updateIntervalMilliseconds <= 0)
+                throw new ArgumentOutOfRangeException(
+                    nameof(updateIntervalMilliseconds));
+
+            if (durations != null && durations.Length != 3)
+                throw new ArgumentException(
+                    "Exactly three durations must be provided.",
+                    nameof(durations));
+
+            if (durations != null && durations.Any(duration => duration <= 0))
+                throw new ArgumentException(
+                    "Worker durations must be greater than zero.",
+                    nameof(durations));
+
             _updateIntervalMilliseconds = updateIntervalMilliseconds;
 
             Workers = new ObservableCollection<ThreadWorker>();
+
             _cancellationSources = new CancellationTokenSource[3];
 
             CancelWorkerCommand = new RelayCommand(CancelWorker);
 
-            InitializeWorkers(durations);
-
-            Console.WriteLine($"Workers created: {Workers.Count}");
-
-            foreach (var worker in Workers)
-            {
-                Console.WriteLine(
-                    $"Worker: Duration={worker.Duration}, Elapsed={worker.Elapsed}");
-            }
+            InitializeWorkers(durations, startWorkers);
         }
 
-        private void InitializeWorkers(int[] durations)
+        private void InitializeWorkers(
+            int[] durations,
+            bool startWorkers)
         {
             Random random = new Random();
 
-            // Create three independent workers.
+            // Create exactly three workers.
             for (int i = 0; i < 3; i++)
             {
                 int duration = durations == null
@@ -80,6 +100,16 @@ namespace Assignment.ViewModels
                     Elapsed = 0
                 };
 
+                // Update TotalProgress whenever a worker changes.
+                worker.PropertyChanged += (sender, args) =>
+                {
+                    if (args.PropertyName == nameof(ThreadWorker.Progress) ||
+                        args.PropertyName == nameof(ThreadWorker.IsCancelled))
+                    {
+                        UpdateTotalProgress();
+                    }
+                };
+
                 Workers.Add(worker);
 
                 _cancellationSources[i] = new CancellationTokenSource();
@@ -87,7 +117,10 @@ namespace Assignment.ViewModels
 
             UpdateTotalProgress();
 
-            // Start all three workers independently.
+            // Start workers only when requested.
+            if (!startWorkers)
+                return;
+
             for (int i = 0; i < Workers.Count; i++)
             {
                 int workerIndex = i;
@@ -130,14 +163,10 @@ namespace Assignment.ViewModels
 
                 Console.WriteLine(
                     $"Worker [{workerIndex + 1}] Progress: {worker.Progress}%");
-
-                UpdateTotalProgress();
             }
 
             Console.WriteLine(
                 $"COMPLETED: Worker [{workerIndex + 1}]");
-
-            UpdateTotalProgress();
         }
 
         private void CancelWorker(object parameter)
@@ -152,13 +181,14 @@ namespace Assignment.ViewModels
             if (index < 0)
                 return;
 
-            worker.IsCancelled = true;
+            // Mark worker as cancelled.
+            worker.Cancel();
 
+            // Stop its asynchronous execution.
             _cancellationSources[index].Cancel();
 
-            Console.WriteLine($"Cancel requested for Worker [{index + 1}]");
-
-            UpdateTotalProgress();
+            Console.WriteLine(
+                $"Cancel requested for Worker [{index + 1}]");
         }
 
         private void UpdateTotalProgress()

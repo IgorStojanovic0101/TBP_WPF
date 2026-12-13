@@ -72,5 +72,10 @@ namespace Assignment.Models
                 this,
                 new PropertyChangedEventArgs(propertyName));
         }
+
+        public void Cancel()
+        {
+            IsCancelled = true;
+        }
     }
 }
