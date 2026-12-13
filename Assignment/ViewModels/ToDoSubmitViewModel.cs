@@ -1,34 +1,35 @@
 ﻿using Assignment.Commands;
+using Assignment.model;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
-using System.Windows.Navigation;
 
 namespace Assignment.ViewModels
 {
     public class ToDoSubmitViewModel : ViewModelBase
     {
-        private string _itemName { get; set; }
-        private int _selectedPriority { get; set; }
+        private readonly Action<ToDoItem> _onItemSubmitted;
+
+        private string _itemName;
+        private int _selectedPriority = 1;
+
         public string ItemName
         {
             get => _itemName;
             set
             {
                 _itemName = value;
-                OnPropertyChanged("ItemName");
+                OnPropertyChanged(nameof(ItemName));
             }
         }
+
         public int SelectedPriority
         {
             get => _selectedPriority;
             set
             {
                 _selectedPriority = value;
-                OnPropertyChanged("SelectedPriority");
+                OnPropertyChanged(nameof(SelectedPriority));
             }
         }
 
@@ -36,20 +37,30 @@ namespace Assignment.ViewModels
 
         public ICommand SubmitCommand { get; private set; }
 
-        public ToDoSubmitViewModel() 
+        public ToDoSubmitViewModel(Action<ToDoItem> onItemSubmitted)
         {
-            Initialize();
-        }
+            _onItemSubmitted = onItemSubmitted;
 
-        private void Initialize()
-        {
+            Priorities = new List<int> { 1, 2, 3 };
+
             SubmitCommand = new RelayCommand(SubmitItem);
-            Priorities = new List<int> { 1, 2, 3};
         }
 
         private void SubmitItem(object obj)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(ItemName))
+                return;
+
+            var item = new ToDoItem
+            {
+                Name = ItemName.Trim(),
+                Priority = SelectedPriority
+            };
+
+            _onItemSubmitted?.Invoke(item);
+
+            ItemName = string.Empty;
+            SelectedPriority = 1;
         }
     }
 }

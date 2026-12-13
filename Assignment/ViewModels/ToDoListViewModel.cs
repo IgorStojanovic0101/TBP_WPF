@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Assignment.model;
+using System.Collections.ObjectModel;
 
 namespace Assignment.ViewModels
 {
@@ -10,14 +7,26 @@ namespace Assignment.ViewModels
     {
         public ToDoSubmitViewModel ToDoSubmitViewModel { get; set; }
 
+        public ObservableCollection<ToDoItem> Items { get; set; }
+
         public ToDoListViewModel()
         {
-            Initialize();
+            Items = new ObservableCollection<ToDoItem>();
+
+            ToDoSubmitViewModel = new ToDoSubmitViewModel(AddItem);
         }
 
-        private void Initialize()
+        private void AddItem(ToDoItem item)
         {
-            ToDoSubmitViewModel = new ToDoSubmitViewModel();
+            int index = 0;
+
+            while (index < Items.Count &&
+                   Items[index].Priority <= item.Priority)
+            {
+                index++;
+            }
+
+            Items.Insert(index, item);
         }
     }
 }

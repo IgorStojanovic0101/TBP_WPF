@@ -1,12 +1,97 @@
 ﻿<UserControl x:Class="Assignment.Views.LoadersView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:Assignment.Views" xmlns:local1="clr-namespace:Assignment.ViewModels"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="800">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TOTAL PROGRESS -->
+        <Border Grid.Row="0"
+                Padding="15"
+                Margin="0,0,0,20"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="5">
+
+            <StackPanel>
+                <TextBlock Text="Total Progress"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Margin="0,0,0,10"/>
+
+                <ProgressBar Minimum="0"
+                             Maximum="100"
+                             Height="25"
+                             Value="{Binding TotalProgress, Mode=OneWay}"/>
+
+                <TextBlock Text="{Binding TotalProgress, Mode=OneWay, StringFormat={}{0}%}"
+                           HorizontalAlignment="Right"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+        <ListBox Grid.Row="1"
+                 ItemsSource="{Binding Workers, Mode=OneWay}"
+                 BorderThickness="0"
+                 Background="Transparent"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="15"
+                            Margin="0,0,0,12"
+                            BorderBrush="LightGray"
+                            BorderThickness="1"
+                            CornerRadius="5">
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+
+                                <TextBlock Text="{Binding Duration, StringFormat=Worker duration: \{0\} seconds}"
+                                           FontSize="16"
+                                           FontWeight="Bold"/>
+
+                                <ProgressBar Minimum="0"
+                                             Maximum="100"
+                                             Height="22"
+                                             Margin="0,10,0,5"
+                                             Value="{Binding Progress, Mode=OneWay}"/>
+
+                                <TextBlock Text="{Binding Progress, Mode=OneWay, StringFormat=\{0\}%}"
+                                           HorizontalAlignment="Right"/>
+
+                                <TextBlock Text="{Binding Elapsed, Mode=OneWay, StringFormat=Elapsed: \{0\} seconds}"
+                                           Foreground="Gray"/>
+
+                            </StackPanel>
+
+                            <Button Grid.Column="1"
+                                    Content="Cancel"
+                                    Width="90"
+                                    Height="35"
+                                    Margin="15,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Command="{Binding DataContext.CancelWorkerCommand, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}}"
+                                    CommandParameter="{Binding}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- THREE WORKERS -->
 
     </Grid>
 </UserControl>

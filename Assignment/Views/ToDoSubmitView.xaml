@@ -3,15 +3,28 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="clr-namespace:Assignment.Views"
-             mc:Ignorable="d" >
+             mc:Ignorable="d">
+
     <Grid>
         <StackPanel Orientation="Vertical">
-            <Label Content="Name"></Label>
-            <TextBox Text="{Binding Path=ItemName, Mode=OneWayToSource}"></TextBox>
-            <Label Content="Priority"></Label>
-            <ComboBox ItemsSource="{Binding Priorities}" SelectedValue="{Binding Path=SelectedPriority}"/>
-            <Button Content="Submit" Margin="10" Command="{Binding SubmitCommand}"></Button>
+
+            <Label Content="Name"/>
+
+            <TextBox Text="{Binding ItemName,
+                                    Mode=TwoWay,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                     Margin="5"/>
+
+            <Label Content="Priority"/>
+
+            <ComboBox ItemsSource="{Binding Priorities}"
+                      SelectedItem="{Binding SelectedPriority, Mode=TwoWay}"
+                      Margin="5"/>
+
+            <Button Content="Submit"
+                    Margin="10"
+                    Command="{Binding SubmitCommand}"/>
+
         </StackPanel>
     </Grid>
 </UserControl>

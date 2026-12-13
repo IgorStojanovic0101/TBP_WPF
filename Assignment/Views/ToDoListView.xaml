@@ -3,24 +3,71 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="clr-namespace:Assignment.Views"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
+
     <ContentControl Margin="5">
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"></ColumnDefinition>
-                <ColumnDefinition Width="200"></ColumnDefinition>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="200"/>
             </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"></RowDefinition>
-            </Grid.RowDefinitions>
 
-            <!--Submit form-->
-            <Border Background="GhostWhite" BorderBrush="Gainsboro" BorderThickness="1"  Grid.Row="0" Grid.Column="1">
+            <!-- To-Do items -->
+            <ListBox Grid.Column="0"
+                     ItemsSource="{Binding Items}"
+                     Margin="5"
+                     BorderThickness="0">
+
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10"
+                                Margin="3"
+                                CornerRadius="3">
+
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="White"/>
+
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Priority}" Value="1">
+                                            <Setter Property="Background" Value="Red"/>
+                                        </DataTrigger>
+
+                                        <DataTrigger Binding="{Binding Priority}" Value="2">
+                                            <Setter Property="Background" Value="Yellow"/>
+                                        </DataTrigger>
+
+                                        <DataTrigger Binding="{Binding Priority}" Value="3">
+                                            <Setter Property="Background" Value="Green"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Name}"
+                                           FontWeight="Bold"
+                                           Margin="0,0,10,0"/>
+
+                                <TextBlock Text="{Binding Priority,
+                                                   StringFormat=Priority: {0}}"/>
+                            </StackPanel>
+
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Submit form -->
+            <Border Background="GhostWhite"
+                    BorderBrush="Gainsboro"
+                    BorderThickness="1"
+                    Grid.Column="1">
+
                 <ContentControl x:Name="ToDoSubmitViewModel"/>
             </Border>
-            
+
         </Grid>
     </ContentControl>
 </UserControl>
