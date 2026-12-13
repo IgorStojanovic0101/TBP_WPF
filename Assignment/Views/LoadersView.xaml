@@ -15,38 +15,43 @@
 
         <!-- TOTAL PROGRESS -->
         <Border Grid.Row="0"
-                Padding="15"
-                Margin="0,0,0,20"
+                Padding="12"
+                Margin="0,0,0,12"
                 BorderBrush="Gray"
                 BorderThickness="1"
                 CornerRadius="5">
 
             <StackPanel>
                 <TextBlock Text="Total Progress"
-                           FontSize="20"
+                           FontSize="18"
                            FontWeight="Bold"
-                           Margin="0,0,0,10"/>
+                           Margin="0,0,0,8"/>
 
                 <ProgressBar Minimum="0"
                              Maximum="100"
-                             Height="25"
+                             Height="20"
                              Value="{Binding TotalProgress, Mode=OneWay}"/>
 
                 <TextBlock Text="{Binding TotalProgress, Mode=OneWay, StringFormat={}{0}%}"
                            HorizontalAlignment="Right"
-                           Margin="0,5,0,0"/>
+                           Margin="0,4,0,0"/>
             </StackPanel>
         </Border>
-        <ListBox Grid.Row="1"
-                 ItemsSource="{Binding Workers, Mode=OneWay}"
-                 BorderThickness="0"
-                 Background="Transparent"
-                 ScrollViewer.VerticalScrollBarVisibility="Auto">
 
-            <ListBox.ItemTemplate>
+        <!-- ALL THREE WORKERS -->
+        <ItemsControl Grid.Row="1"
+                      ItemsSource="{Binding Workers, Mode=OneWay}">
+
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Vertical"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Border Padding="15"
-                            Margin="0,0,0,12"
+                    <Border Padding="12"
+                            Margin="0,0,0,8"
                             BorderBrush="LightGray"
                             BorderThickness="1"
                             CornerRadius="5">
@@ -60,38 +65,46 @@
                             <StackPanel Grid.Column="0">
 
                                 <TextBlock Text="{Binding Duration, StringFormat=Worker duration: \{0\} seconds}"
-                                           FontSize="16"
+                                           FontSize="15"
                                            FontWeight="Bold"/>
 
                                 <ProgressBar Minimum="0"
                                              Maximum="100"
-                                             Height="22"
-                                             Margin="0,10,0,5"
+                                             Height="18"
+                                             Margin="0,6,0,4"
                                              Value="{Binding Progress, Mode=OneWay}"/>
 
-                                <TextBlock Text="{Binding Progress, Mode=OneWay, StringFormat=\{0\}%}"
-                                           HorizontalAlignment="Right"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
 
-                                <TextBlock Text="{Binding Elapsed, Mode=OneWay, StringFormat=Elapsed: \{0\} seconds}"
-                                           Foreground="Gray"/>
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding Elapsed, StringFormat=Elapsed: \{0\} seconds}"
+                                               Foreground="Gray"/>
+
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Progress, StringFormat=\{0\}%}"
+                                               HorizontalAlignment="Right"/>
+                                </Grid>
 
                             </StackPanel>
 
                             <Button Grid.Column="1"
                                     Content="Cancel"
-                                    Width="90"
-                                    Height="35"
-                                    Margin="15,0,0,0"
+                                    Width="80"
+                                    Height="32"
+                                    Margin="12,0,0,0"
                                     VerticalAlignment="Center"
-                                    Command="{Binding DataContext.CancelWorkerCommand, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}}"
+                                    Command="{Binding DataContext.CancelWorkerCommand,
+                                        RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
                                     CommandParameter="{Binding}"/>
                         </Grid>
                     </Border>
                 </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-
-        <!-- THREE WORKERS -->
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
 
     </Grid>
 </UserControl>
