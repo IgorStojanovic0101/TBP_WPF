@@ -65,16 +65,17 @@ The UI tests launch desktop windows and should run sequentially. The UI test cla
 
 ### Command line
 
-From a Visual Studio Developer Command Prompt, build the solution first, then run the compiled test assemblies with `vstest.console.exe`.
 
-For example, if the test assemblies are in the usual Debug output folders:
+For Unit Tests & Integrated Tests use command
 
-```powershell
-vstest.console.exe Assignment.Tests\bin\Debug\Assignment.Tests.dll
-vstest.console.exe Assignment.UITests\bin\Debug\Assignment.UITests.dll
-```
+	dotnet test -p:BuildProjectReferences=false
 
-Run the two commands separately. If your test project uses a different output folder or assembly name, update the paths to match the generated `.dll` files. If unit and integration tests are in the same test project, running that test assembly executes both groups.
+For UITest use command
+
+	dotnet test
+
+
+Run the commands separately in every test project.
 
 ## 6. UI test notes
 
