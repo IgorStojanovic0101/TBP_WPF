@@ -6,7 +6,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Assignment.Tests.Integration
+namespace Assignment.IntegratedTests
 {
     [TestClass]
     public class LoadersIntegrationTests

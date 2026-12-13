@@ -3,7 +3,7 @@ using Assignment.ViewModels;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 
-namespace Assignment.Tests.Integration
+namespace Assignment.IntegratedTests
 {
     [TestClass]
     public class ToDoIntegrationTests

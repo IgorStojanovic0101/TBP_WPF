@@ -53,10 +53,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helpers\PriorityColorMapper.cs" />
-    <Compile Include="Integration\LoadersIntegrationTests.cs" />
     <Compile Include="Loaders\ThreadWorkerTests.cs" />
     <Compile Include="Loaders\LoadersViewModelTests.cs" />
-    <Compile Include="Integration\ToDoIntegrationTests.cs" />
     <Compile Include="ToDoList\PriorityColorMapperTests.cs" />
     <Compile Include="ToDoList\ToDoListViewModelTests.cs" />
     <None Include="packages.config" />
